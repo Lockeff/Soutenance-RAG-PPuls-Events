@@ -1,0 +1,19 @@
+# Python 3.12 
+# Liste de référence lue par pyproject.toml.
+faiss-cpu==1.15.1
+# Ragas 0.4.3 importe encore VertexAI, retiré de langchain-community 0.4.2.
+langchain-community==0.4.1
+langchain-huggingface==1.2.3
+langchain-mistralai==1.1.6
+langchain-text-splitters
+mistralai==3.6.0
+numpy
+python-dotenv
+ipykernel
+pip
+pandas
+fastapi
+streamlit>=1.57,<2
+uvicorn
+httpx
+ragas==0.4.3

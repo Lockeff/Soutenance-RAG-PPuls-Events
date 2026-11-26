@@ -1,0 +1,23 @@
+[project]
+name = "rag-puls-events"
+version = "0.1.0"
+description = "POC pédagogique RAG sur les événements culturels pour Puls-Events"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+# La liste des bibliothèques est lue depuis requirements.txt.
+dynamic = ["dependencies"]
+
+[build-system]
+requires = ["setuptools>=66.1"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+# Le projet contient des notebooks et scripts, sans package Python à distribuer.
+packages = []
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.uv]
+# Relire les dépendances lorsque requirements.txt change.
+cache-keys = [{ file = "pyproject.toml" }, { file = "requirements.txt" }]

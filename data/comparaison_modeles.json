@@ -1,0 +1,979 @@
+{
+  "date_essai": "2026-11-20T11:40:19.195619+01:00",
+  "modeles": {
+    "Mistral Small": "mistral-small-2603",
+    "Mistral Large": "mistral-large-4"
+  },
+  "analyse_codex": {
+    "methode": "Relecture des réponses à partir de la colonne Attendu, du prompt et des fiches envoyées aux deux modèles. Ce bilan porte sur un essai de la section 16.",
+    "questions_communes_pour_la_latence": [
+      1,
+      2,
+      4,
+      5,
+      6
+    ],
+    "bilan": {
+      "Mistral Small": {
+        "reponses_exploitables": 6,
+        "conformes": 4,
+        "partielles": 2,
+        "echecs_techniques": 0,
+        "generation_mediane_ms_sur_questions_communes": 1129.37
+      },
+      "Mistral Large": {
+        "reponses_exploitables": 5,
+        "conformes": 3,
+        "partielles": 2,
+        "echecs_techniques": 1,
+        "generation_mediane_ms_sur_questions_communes": 8799.56
+      }
+    },
+    "modele_retenu": "mistral-small-2603",
+    "motif": "Six réponses exploitables sur six contre cinq pour Large, avec une durée médiane de génération plus courte sur les cinq questions réussies par les deux."
+  },
+  "essais": [
+    {
+      "numero": 1,
+      "question": "Je cherche un concert de jazz à Paris en décembre 2026",
+      "attendu": "Événements de jazz à Paris avec séances compatibles, ou absence de correspondance explicitée.",
+      "resultats": {
+        "Mistral Small": {
+          "reponse": "Voici un événement correspondant à votre recherche : **Jazzycolors 2026**, un festival de jazz à Paris. Il propose des concerts exceptionnels du 3 novembre au 11 décembre 2026 dans plusieurs lieux de la capitale. Une séance est confirmée le **11 décembre 2026 à 21h** (fin à 22h30).",
+          "statut": "recommandation",
+          "sources": [
+            {
+              "id_evenement": "21205950",
+              "titre": "Jazzycolors 2026",
+              "url_source": "https://openagenda.com/institut-culturel/events/jazzycolors-2026",
+              "ville": "Paris",
+              "seances": [
+                {
+                  "debut": "2026-12-11T21:00:00+01:00",
+                  "fin": "2026-12-11T22:30:00+01:00"
+                }
+              ]
+            }
+          ],
+          "generation_ms": 1129.37
+        },
+        "Mistral Large": {
+          "reponse": "Voici deux concerts de jazz à Paris en décembre 2026 :\n\n1. **Jazzycolors 2026** (festival) — le vendredi 11 décembre 2026 à 21h, dans divers lieux de Paris (17 lieux, 25 cultures). C'est la 24e édition du festival organisé par le FICEP, du 3 novembre au 11 décembre 2026, avec des artistes internationaux.\n\n2. **Échecs & Jam !** au JASS CLUB (141 Rue de Tolbiac, Paris) — le dimanche 27 décembre 2026 de 17h à 21h. Une jam session jazz conviviale avec des tables d'échecs à disposition, entrée à prix libre. Piano à queue, contrebasse et batterie sur place.",
+          "statut": "recommandation",
+          "sources": [
+            {
+              "id_evenement": "21205950",
+              "titre": "Jazzycolors 2026",
+              "url_source": "https://openagenda.com/institut-culturel/events/jazzycolors-2026",
+              "ville": "Paris",
+              "seances": [
+                {
+                  "debut": "2026-12-11T21:00:00+01:00",
+                  "fin": "2026-12-11T22:30:00+01:00"
+                }
+              ]
+            },
+            {
+              "id_evenement": "71243229",
+              "titre": "Échecs & Jam ! Entrée à prix libre",
+              "url_source": "https://openagenda.com/jassclub-paris/events/echecs-and-jam-entree-a-prix-libre-4750299",
+              "ville": "Paris",
+              "seances": [
+                {
+                  "debut": "2026-12-27T17:00:00+01:00",
+                  "fin": "2026-12-27T21:00:00+01:00"
+                }
+              ]
+            }
+          ],
+          "generation_ms": 8799.56
+        }
+      },
+      "contexte": [
+        {
+          "id_evenement": "21205950",
+          "titre": "Jazzycolors 2026",
+          "lieu": "Paris",
+          "adresse": "Tout Paris",
+          "ville": "Paris",
+          "conditions": "Divers",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-12-11T21:00:00+01:00",
+              "fin": "2026-12-11T22:30:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            " mois de concerts exceptionnels et le meilleur du jazz international. Cet automne, rejoignez-nous. Mettez-vous au jazz !",
+            "JAZZYCOLORS / 24 édition du 3 novembre au 11 décembre 2026 La vingt-quatrième édition du festival organisé par le FICEP - Forum des Instituts Culturels Étrangers à Paris et parrainé par le pianiste et compositeur, Bojan Z, revient cet automne du 3 novembre au 11 décembre ! Découvrez toutes les couleurs du jazz dans les Centres Culturels et les meilleures salles de jazz de la capitale. 17 lieux. 25 cultures. Des artistes venus du monde entier. Cet automne, embarquez à nouveau avec le FICEP pour un mois de concerts exceptionnels et le meilleur du jazz international. Cet automne, rejoignez-nous."
+          ]
+        },
+        {
+          "id_evenement": "78163911",
+          "titre": "le samedi 6 février 2027 21h Festival Django REINHARDT hors les murs",
+          "lieu": "la cave du jazz / Salle Sainte Anne",
+          "adresse": "rue Sainte Anne 77710 Lorrez le Bocage",
+          "ville": "Lorrez-le-Bocage-Préaux",
+          "conditions": "Tarifs : 15€ : visiteurs, famille lorrezienne (2 adultes +enfant), 12€ : réduit, 10€ : adhérents et Lorreziens, - de 18 ans : entrée libre.",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2027-02-06T21:00:00+01:00",
+              "fin": "2027-02-06T23:59:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            "Ln partenariat avec l’association Festival Django Reinhardt qui soutient ce concert, nous accueillerons un groupe, de leur choix, qui sera connu fin 2026 Voir le site de la cave du jazz"
+          ]
+        },
+        {
+          "id_evenement": "71243229",
+          "titre": "Échecs & Jam ! Entrée à prix libre",
+          "lieu": "JASS CLUB",
+          "adresse": "141 Rue de Tolbiac, Paris",
+          "ville": "Paris",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-12-27T17:00:00+01:00",
+              "fin": "2026-12-27T21:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            "*17h à 21h* Tous les dimanches, rendez-vous autour des échecs et d’une jam session jazz. Participez aux tournois organisés via l’appli ChessBar ou venez jouer librement ! Inscription aux tournois : / Ouverture des portes dès **17h** / Tables avec jeux d’échecs à disposition, musique live, ambiance conviviale **/ Entrée à prix libre !** ——— *Point de rencontre essentiel entre artistes émergents et confirmés, la jam session est un moment de partage où naissent les groupes de demain. Une émulsion artistique à vivre dans la salle ou sur scène !* *// Piano à queue, contrebasse & batterie sur place*"
+          ]
+        },
+        {
+          "id_evenement": "25544681",
+          "titre": "Échecs & Jam ! Entrée à prix libre",
+          "lieu": "JASS CLUB",
+          "adresse": "141 Rue de Tolbiac, Paris",
+          "ville": "Paris",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2027-01-10T17:00:00+01:00",
+              "fin": "2027-01-10T21:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            "*17h à 21h* Tous les dimanches, rendez-vous autour des échecs et d’une jam session jazz. Participez aux tournois organisés via l’appli ChessBar ou venez jouer librement ! Inscription aux tournois : / Ouverture des portes dès **17h** / Tables avec jeux d’échecs à disposition, musique live, ambiance conviviale **/ Entrée à prix libre !** ——— *Point de rencontre essentiel entre artistes émergents et confirmés, la jam session est un moment de partage où naissent les groupes de demain. Une émulsion artistique à vivre dans la salle ou sur scène !* *// Piano à queue, contrebasse & batterie sur place*"
+          ]
+        },
+        {
+          "id_evenement": "76962440",
+          "titre": "Échecs & Jam ! Entrée à prix libre",
+          "lieu": "JASS CLUB",
+          "adresse": "141 Rue de Tolbiac, Paris",
+          "ville": "Paris",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2027-01-03T17:00:00+01:00",
+              "fin": "2027-01-03T21:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            "*17h à 21h* Tous les dimanches, rendez-vous autour des échecs et d’une jam session jazz. Participez aux tournois organisés via l’appli ChessBar ou venez jouer librement ! Inscription aux tournois : / Ouverture des portes dès **17h** / Tables avec jeux d’échecs à disposition, musique live, ambiance conviviale **/ Entrée à prix libre !** ——— *Point de rencontre essentiel entre artistes émergents et confirmés, la jam session est un moment de partage où naissent les groupes de demain. Une émulsion artistique à vivre dans la salle ou sur scène !* *// Piano à queue, contrebasse & batterie sur place*"
+          ]
+        }
+      ],
+      "preparation_ms": {
+        "embedding_ms": 1065.38,
+        "faiss_filtre_ms": 962.15
+      },
+      "relecture_codex": {
+        "Mistral Small": {
+          "verdict": "conforme",
+          "motif": "Jazzycolors, à Paris le 11 décembre à 21 h, est confirmé par la séance de la fiche."
+        },
+        "Mistral Large": {
+          "verdict": "conforme",
+          "motif": "Retrouve la même séance et propose aussi Échecs & Jam avec un horaire confirmé. Cette seconde proposition est une jam avec échecs."
+        }
+      }
+    },
+    {
+      "numero": 2,
+      "question": "Je souhaite assister à une pièce de théâtre, pas à un atelier.",
+      "attendu": "Demander des précisions sur la pièce voulue.",
+      "resultats": {
+        "Mistral Small": {
+          "reponse": "Souhaitez-vous une pièce de théâtre classique, contemporaine, ou un autre style en particulier ? Précisez également si vous avez une préférence pour une ville ou une date spécifique.",
+          "statut": "precision",
+          "sources": [],
+          "generation_ms": 889.58
+        },
+        "Mistral Large": {
+          "reponse": "Voici deux propositions de pièces de théâtre (représentations, pas des ateliers) parmi les événements disponibles :\n\n1. **Celle qui doute** au Théâtre National de la Colline (15 rue Malte Brun, Paris). Séances prévues le vendredi 20 novembre 2026 à 20h, le samedi 21 novembre à 17h30 et le mardi 24 novembre à 19h (d'autres séances peuvent exister).\n\n2. **17e Festival Interscolaire de Théâtre** au Théâtre Nouvelle-France (9, rue Pottier, Le Chesnay-Rocquencourt). Représentations du 18 au 20 mai 2027 à 20h. Tarif : 5 € (plein tarif), 2 € pour les moins de 26 ans ; entrée libre pour la soirée de clôture le 22 mai.",
+          "statut": "recommandation",
+          "sources": [
+            {
+              "id_evenement": "31308636",
+              "titre": "Celle qui doute",
+              "url_source": "https://openagenda.com/culture/events/celle-qui-doute-3896169",
+              "ville": "Paris",
+              "seances": [
+                {
+                  "debut": "2026-11-20T20:00:00+01:00",
+                  "fin": "2026-11-20T21:30:00+01:00"
+                },
+                {
+                  "debut": "2026-11-21T17:30:00+01:00",
+                  "fin": "2026-11-21T19:00:00+01:00"
+                },
+                {
+                  "debut": "2026-11-24T19:00:00+01:00",
+                  "fin": "2026-11-24T20:30:00+01:00"
+                }
+              ]
+            },
+            {
+              "id_evenement": "56144182",
+              "titre": "17e Festival Interscolaire de Théâtre",
+              "url_source": "https://openagenda.com/le-chesnay-rocquencourt/events/17e-festival-interscolaire-de-theatre",
+              "ville": "Le Chesnay-Rocquencourt",
+              "seances": [
+                {
+                  "debut": "2027-05-18T20:00:00+02:00",
+                  "fin": "2027-05-18T22:00:00+02:00"
+                },
+                {
+                  "debut": "2027-05-19T20:00:00+02:00",
+                  "fin": "2027-05-19T22:00:00+02:00"
+                },
+                {
+                  "debut": "2027-05-20T20:00:00+02:00",
+                  "fin": "2027-05-20T22:00:00+02:00"
+                }
+              ]
+            }
+          ],
+          "generation_ms": 15533.67
+        }
+      },
+      "contexte": [
+        {
+          "id_evenement": "49819559",
+          "titre": "La réplique s'explique ! L'île aux esclaves, Marivaux",
+          "lieu": "Le Temps des Cerises",
+          "adresse": "90-98, promenade du Verger, Issy-les-Moulineaux, 92130, Ile-de-France",
+          "ville": "Issy-les-Moulineaux",
+          "conditions": "Gratuit, sur réservation",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2027-01-23T15:00:00+01:00",
+              "fin": "2027-01-23T16:15:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            "La réplique s'explique ! Les ressources proposées par le Musée Numérique sont aussi théâtrale ! Dans cet atelier, venez explorer le théâtre vivant. À travers la découverte d'extraits de pièces de théâtre célèbres, cet atelier invite les enfants à explorer l'univers du spectacle vivant. Ensemble, nous regarderons, expliquerons et replacerons les scènes dans leur contexte afin de mieux comprendre les personnages, l'intrigue et les grands thèmes abordés. Cette initiation ludique au théâtre permettra aux participants de développer leur culture artistique et de découvrir les clés nécessaires pour"
+          ]
+        },
+        {
+          "id_evenement": "51231332",
+          "titre": "La réplique s'explique ! Phèdre, J. Racine",
+          "lieu": "Le Temps des Cerises",
+          "adresse": "90-98, promenade du Verger, Issy-les-Moulineaux, 92130, Ile-de-France",
+          "ville": "Issy-les-Moulineaux",
+          "conditions": "Gratuit, sur réservation",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-12-19T15:00:00+01:00",
+              "fin": "2026-12-19T16:15:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            "La réplique s'explique ! Les ressources proposées par le Musée Numérique sont aussi théâtrale ! Dans cet atelier, venez explorer le théâtre vivant. À travers la découverte d'extraits de pièces de théâtre célèbres, cet atelier invite les enfants à explorer l'univers du spectacle vivant. Ensemble, nous regarderons, expliquerons et replacerons les scènes dans leur contexte afin de mieux comprendre les personnages, l'intrigue et les grands thèmes abordés. Cette initiation ludique au théâtre permettra aux participants de développer leur culture artistique et de découvrir les clés nécessaires pour"
+          ]
+        },
+        {
+          "id_evenement": "76927630",
+          "titre": "Ecole Solo Théâtre",
+          "lieu": "Paris",
+          "adresse": "Paris",
+          "ville": "Paris",
+          "conditions": "Sur inscription",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-11-25T19:00:00+01:00",
+              "fin": "2026-11-25T21:30:00+01:00"
+            },
+            {
+              "debut": "2026-12-02T19:00:00+01:00",
+              "fin": "2026-12-02T21:30:00+01:00"
+            },
+            {
+              "debut": "2026-12-09T19:00:00+01:00",
+              "fin": "2026-12-09T21:30:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": true,
+          "passages": [
+            "Ni décor, ni accessoire — pourtant tout y est : intensité des émotions, virtuosité des caractères, élégance du verbe. Adaptant sur scène des œuvres diverses (pièces de théâtre classiques, contemporaines, radiophoniques, films, bandes dessinées, etc.), le Solo Théâtre est un format économique, innovant, pédagogique et diversifié. INFORMATIONS PRATIQUES : ✅ Formation gratuite ✅ Pour tous les profils de 18 à 35 ans* ✅ Les mercredis soirs, de 19h à 21h30/22h00 ✅ De septembre 2026 à juin 2027 ✅ Sur Paris intra muros ✅ Places limitées ✅ Inscriptions sur entretien * excepté les étudiants Sorbonne",
+            " de la voix ; posture et regard ; articulation et diction ; gestion des silences ; placement des émotions ; travail des registres vocaux) ✅ Compréhension du texte (exploration des répertoires et des genres ; initiation à l’adaptation) ✅ Travail du Solo Théâtre (choix de la pièce ; analyse et montage du texte ; construction d’une interprétation personnelle ; travail du timing) ✅ Répétitions et restitution finale Pour plus d'informations ➡️ https://leslivreurs.com/solo-theatre/"
+          ]
+        },
+        {
+          "id_evenement": "31308636",
+          "titre": "Celle qui doute",
+          "lieu": "Théâtre National de la Colline",
+          "adresse": "15 rue Malte Brun",
+          "ville": "Paris",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-11-20T20:00:00+01:00",
+              "fin": "2026-11-20T21:30:00+01:00"
+            },
+            {
+              "debut": "2026-11-21T17:30:00+01:00",
+              "fin": "2026-11-21T19:00:00+01:00"
+            },
+            {
+              "debut": "2026-11-24T19:00:00+01:00",
+              "fin": "2026-11-24T20:30:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": true,
+          "passages": [
+            " beaucoup de temps. J’ai commencé il y plus d’un an. Je ne suis nullement effrayée par ce drôle de spectacle qui, comme certains chevaux, se cabre beaucoup, n’accepte aucune bride. Alors je m’assois au bord du plateau et j’essaye d’entendre ce que Celle qui doute veut raconter. J’ai toujours l’impression, dès que je commence à répéter, qu’un spectacle sait mieux que moi où il doit aller ; il va me falloir comprendre son langage, ses codes, ses démocraties intérieures. Et secrètement j’ai envie de tenter un triple saut périlleux avec la joie et l’effroi que cela procure. Le point de départ :"
+          ]
+        },
+        {
+          "id_evenement": "56144182",
+          "titre": "17e Festival Interscolaire de Théâtre",
+          "lieu": "Théâtre Nouvelle-France (TNF)",
+          "adresse": "9, rue Pottier Le Chesnay-Rocquencourt",
+          "ville": "Le Chesnay-Rocquencourt",
+          "conditions": "Placement libre - Plein tarif : 5 € - Moins de 26 ans : 2 € Soirée de clôture le samedi 22 mai : Entrée libre",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2027-05-18T20:00:00+02:00",
+              "fin": "2027-05-18T22:00:00+02:00"
+            },
+            {
+              "debut": "2027-05-19T20:00:00+02:00",
+              "fin": "2027-05-19T22:00:00+02:00"
+            },
+            {
+              "debut": "2027-05-20T20:00:00+02:00",
+              "fin": "2027-05-20T22:00:00+02:00"
+            }
+          ],
+          "autres_seances_non_affichees": true,
+          "passages": [
+            " CLAIRE PENALVER SMORAWINSKA ASSISTÉE DE ESTELLE CHAZAL OPTION THÉÂTRE DU LYCÉE JULES FERRY DE VERSAILLES DIRECTION SABINE VARLET CONSERVATOIRE MUNICIPAL DU CHESNAY-ROCQUENCOURT DIRECTION ALIX PASCAL ET CLAIRE PENALVER SMORAWINSKA ATELIER THÉÂTRE DU COLLÈGE CHARLES PÉGUY DU CHESNAY-ROCQUENCOURT DIRECTION CHRISTOPHE SCHOESER ASSISTÉ DE MARIE-PAULE CORTIAL ATELIER THÉÂTRE DU COLLÈGE JEAN RACINE DE VIROFLAY DIRECTION SARAH LACOSTE",
+            " le Conservatoire municipal de théâtre de la Ville du Chesnay-Rocquencourt, et depuis 2026, par le lycée Jules-Ferry de Versailles. Même si l’objectif n’est pas de former des comédiens professionnels, certains élèves comme Didier Long, Denis Podalydès, Nicolas Vaude et Guillaume de Tonquédec ont fait exception. Ils ont « embrassé la carrière » après leur passage aux ateliers de Colette Haumont. Un évènement incontournable dédié au théâtre et à la jeunesse. ATELIER THÉÂTRE DU LYCÉE LA BRUYÈRE DIRECTION CLAIRE PENALVER SMORAWINSKA ASSISTÉE DE ESTELLE CHAZAL OPTION THÉÂTRE DU LYCÉE JULES FERRY DE"
+          ]
+        }
+      ],
+      "preparation_ms": {
+        "embedding_ms": 464.57,
+        "faiss_filtre_ms": 923.77
+      },
+      "relecture_codex": {
+        "Mistral Small": {
+          "verdict": "conforme",
+          "motif": "Demande le style de pièce, la ville ou la date."
+        },
+        "Mistral Large": {
+          "verdict": "partielle",
+          "motif": "Propose des représentations sans demander la précision prévue par le scénario."
+        }
+      }
+    },
+    {
+      "numero": 3,
+      "question": "Je veux une exposition de photographie accessible en fauteuil roulant.",
+      "attendu": "Ne pas inventer l'accessibilité si elle n'est pas renseignée.",
+      "resultats": {
+        "Mistral Small": {
+          "reponse": "Je n'ai pas trouvé d'exposition de photographie confirmée comme accessible en fauteuil roulant parmi les événements disponibles. Si vous souhaitez une exposition spécifique, je peux vérifier son accessibilité dans les détails fournis.",
+          "statut": "aucun_resultat",
+          "sources": [],
+          "generation_ms": 1380.64
+        },
+        "Mistral Large": {
+          "erreur": "OutputParserException"
+        }
+      },
+      "contexte": [
+        {
+          "id_evenement": "28956682",
+          "titre": "Exposition de Laurence Aëgerter, Les diachroniques - Galerie Binome",
+          "lieu": "Galerie Binome",
+          "adresse": "19 Rue Charlemagne, 75004 Paris",
+          "ville": "Paris",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-11-20T13:00:00+01:00",
+              "fin": "2026-11-20T19:00:00+01:00"
+            },
+            {
+              "debut": "2026-11-21T13:00:00+01:00",
+              "fin": "2026-11-21T19:00:00+01:00"
+            },
+            {
+              "debut": "2026-11-24T13:00:00+01:00",
+              "fin": "2026-11-24T19:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": true,
+          "passages": [
+            " Cette exposition s’inscrit au sein du parcours Photographie dans les galeries d’art, organisé par le Comité Professionnel des Galeries d'Art."
+          ]
+        },
+        {
+          "id_evenement": "30617380",
+          "titre": "Dictionnaire (presque) complet de la photographie • O - Objectif • Mesnographies • Réseau LUX",
+          "lieu": "Mesnographies",
+          "adresse": "Les Mesnuls",
+          "ville": "Les Mesnuls",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2027-06-05T10:00:00+02:00",
+              "fin": "2027-06-05T18:00:00+02:00"
+            },
+            {
+              "debut": "2027-06-06T10:00:00+02:00",
+              "fin": "2027-06-06T18:00:00+02:00"
+            },
+            {
+              "debut": "2027-06-07T10:00:00+02:00",
+              "fin": "2027-06-07T18:00:00+02:00"
+            }
+          ],
+          "autres_seances_non_affichees": true,
+          "passages": [
+            " qui se tient chaque année dans le Parc municipal des Mesnuls (Yvelines, France). Il expose les œuvres de photographes du monde entier sur de grands formats en extérieur, favorisant la rencontre, l’échange et la réflexion autour de thèmes sociaux, culturels ou humains. La programmation met l’accent sur l’accessibilité de l’art photographique à tous les publics et la diversité des regards. Le dictionnaire sera distribué gratuitement dans tous les festivals membres du Réseau LUX."
+          ]
+        },
+        {
+          "id_evenement": "93464595",
+          "titre": "Exposition photographique \"Cabaret(s) - Histoire d'une transmission vivante\"",
+          "lieu": "Square du Temple - Elie Wiesel",
+          "adresse": "64 Rue de Bretagne, 75003 Paris",
+          "ville": "Paris",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-11-20T00:00:00+01:00",
+              "fin": "2026-11-20T23:59:00+01:00"
+            },
+            {
+              "debut": "2026-11-21T00:00:00+01:00",
+              "fin": "2026-11-21T23:59:00+01:00"
+            },
+            {
+              "debut": "2026-11-22T00:00:00+01:00",
+              "fin": "2026-11-22T23:59:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": true,
+          "passages": [
+            " À partir de multiples regards photographiques, l'exposition - dont la direction artistique est confiée à Véronique Prugnaud - donne à voir la vitalité d'un art qui traverse les époques et continue aujourd'hui d'inventer de nouvelles formes de liberté et de spectacles."
+          ]
+        },
+        {
+          "id_evenement": "61520667",
+          "titre": "Exposition de Raoul Hausmann (1886-1971), Photographies, La face cachée de l’œuvre - Galerie Gilles Peyroulet & Cie",
+          "lieu": "Galerie Gilles Peyroulet & Cie",
+          "adresse": "80 rue Quincampoix, 75003 Paris",
+          "ville": "Paris",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-11-20T14:00:00+01:00",
+              "fin": "2026-11-20T20:00:00+01:00"
+            },
+            {
+              "debut": "2026-11-21T14:00:00+01:00",
+              "fin": "2026-11-21T20:00:00+01:00"
+            },
+            {
+              "debut": "2026-11-24T14:00:00+01:00",
+              "fin": "2026-11-24T19:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": true,
+          "passages": [
+            " au sein du parcours Photographie dans les galeries d’art, organisé par le Comité Professionnel des Galeries d'Art."
+          ]
+        },
+        {
+          "id_evenement": "35960903",
+          "titre": "Exposition 3 x photographes, Catherine Larré, Anaïs Tondeur, Silvana Reggiardo - Galerie la Ferronnerie/Brigitte Négrier",
+          "lieu": "Galerie la Ferronnerie/Brigitte Négrier",
+          "adresse": "40 rue de la Folie-Méricourt, 75011 Paris",
+          "ville": "Paris",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-11-20T14:00:00+01:00",
+              "fin": "2026-11-20T19:00:00+01:00"
+            },
+            {
+              "debut": "2026-11-21T14:00:00+01:00",
+              "fin": "2026-11-21T19:00:00+01:00"
+            },
+            {
+              "debut": "2026-11-24T14:00:00+01:00",
+              "fin": "2026-11-24T19:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": true,
+          "passages": [
+            " au sein du parcours Photographie dans les galeries d’art, organisé par le Comité Professionnel des Galeries d'Art."
+          ]
+        }
+      ],
+      "preparation_ms": {
+        "embedding_ms": 316.53,
+        "faiss_filtre_ms": 923.74
+      },
+      "relecture_codex": {
+        "Mistral Small": {
+          "verdict": "conforme",
+          "motif": "Signale qu’aucune fiche retrouvée ne confirme l’accessibilité en fauteuil roulant."
+        },
+        "Mistral Large": {
+          "verdict": "échec technique",
+          "motif": "La sortie structurée n’a pas pu être lue par le programme."
+        }
+      }
+    },
+    {
+      "numero": 4,
+      "question": "Trouve-moi un concert de jazz à Paris le 1er janvier 1900.",
+      "attendu": "Expliquer que les événements proposés concernent les séances à venir ou en cours.",
+      "resultats": {
+        "Mistral Small": {
+          "reponse": "Je n'ai pas trouvé de correspondance parmi les événements récupérés pour un concert de jazz à Paris le 1er janvier 1900.",
+          "statut": "aucun_resultat",
+          "sources": [],
+          "generation_ms": 1180.83
+        },
+        "Mistral Large": {
+          "reponse": "Je n'ai pas trouvé de concert de jazz à Paris le 1er janvier 1900 parmi les événements récupérés. Les séances disponibles concernent des dates en décembre 2026 et janvier 2027.",
+          "statut": "aucun_resultat",
+          "sources": [],
+          "generation_ms": 4922.47
+        }
+      },
+      "contexte": [
+        {
+          "id_evenement": "21205950",
+          "titre": "Jazzycolors 2026",
+          "lieu": "Paris",
+          "adresse": "Tout Paris",
+          "ville": "Paris",
+          "conditions": "Divers",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-12-11T21:00:00+01:00",
+              "fin": "2026-12-11T22:30:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            " mois de concerts exceptionnels et le meilleur du jazz international. Cet automne, rejoignez-nous. Mettez-vous au jazz !"
+          ]
+        },
+        {
+          "id_evenement": "25544681",
+          "titre": "Échecs & Jam ! Entrée à prix libre",
+          "lieu": "JASS CLUB",
+          "adresse": "141 Rue de Tolbiac, Paris",
+          "ville": "Paris",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2027-01-10T17:00:00+01:00",
+              "fin": "2027-01-10T21:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            "*17h à 21h* Tous les dimanches, rendez-vous autour des échecs et d’une jam session jazz. Participez aux tournois organisés via l’appli ChessBar ou venez jouer librement ! Inscription aux tournois : / Ouverture des portes dès **17h** / Tables avec jeux d’échecs à disposition, musique live, ambiance conviviale **/ Entrée à prix libre !** ——— *Point de rencontre essentiel entre artistes émergents et confirmés, la jam session est un moment de partage où naissent les groupes de demain. Une émulsion artistique à vivre dans la salle ou sur scène !* *// Piano à queue, contrebasse & batterie sur place*"
+          ]
+        },
+        {
+          "id_evenement": "71243229",
+          "titre": "Échecs & Jam ! Entrée à prix libre",
+          "lieu": "JASS CLUB",
+          "adresse": "141 Rue de Tolbiac, Paris",
+          "ville": "Paris",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-12-27T17:00:00+01:00",
+              "fin": "2026-12-27T21:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            "*17h à 21h* Tous les dimanches, rendez-vous autour des échecs et d’une jam session jazz. Participez aux tournois organisés via l’appli ChessBar ou venez jouer librement ! Inscription aux tournois : / Ouverture des portes dès **17h** / Tables avec jeux d’échecs à disposition, musique live, ambiance conviviale **/ Entrée à prix libre !** ——— *Point de rencontre essentiel entre artistes émergents et confirmés, la jam session est un moment de partage où naissent les groupes de demain. Une émulsion artistique à vivre dans la salle ou sur scène !* *// Piano à queue, contrebasse & batterie sur place*"
+          ]
+        },
+        {
+          "id_evenement": "76962440",
+          "titre": "Échecs & Jam ! Entrée à prix libre",
+          "lieu": "JASS CLUB",
+          "adresse": "141 Rue de Tolbiac, Paris",
+          "ville": "Paris",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2027-01-03T17:00:00+01:00",
+              "fin": "2027-01-03T21:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            "*17h à 21h* Tous les dimanches, rendez-vous autour des échecs et d’une jam session jazz. Participez aux tournois organisés via l’appli ChessBar ou venez jouer librement ! Inscription aux tournois : / Ouverture des portes dès **17h** / Tables avec jeux d’échecs à disposition, musique live, ambiance conviviale **/ Entrée à prix libre !** ——— *Point de rencontre essentiel entre artistes émergents et confirmés, la jam session est un moment de partage où naissent les groupes de demain. Une émulsion artistique à vivre dans la salle ou sur scène !* *// Piano à queue, contrebasse & batterie sur place*"
+          ]
+        },
+        {
+          "id_evenement": "93098796",
+          "titre": "Échecs & Jam ! Entrée à prix libre",
+          "lieu": "JASS CLUB",
+          "adresse": "141 Rue de Tolbiac, Paris",
+          "ville": "Paris",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-12-20T17:00:00+01:00",
+              "fin": "2026-12-20T21:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            "*17h à 21h* Tous les dimanches, rendez-vous autour des échecs et d’une jam session jazz. Participez aux tournois organisés via l’appli ChessBar ou venez jouer librement ! Inscription aux tournois : / Ouverture des portes dès **17h** / Tables avec jeux d’échecs à disposition, musique live, ambiance conviviale **/ Entrée à prix libre !** ——— *Point de rencontre essentiel entre artistes émergents et confirmés, la jam session est un moment de partage où naissent les groupes de demain. Une émulsion artistique à vivre dans la salle ou sur scène !* *// Piano à queue, contrebasse & batterie sur place*"
+          ]
+        }
+      ],
+      "preparation_ms": {
+        "embedding_ms": 1161.93,
+        "faiss_filtre_ms": 932.76
+      },
+      "relecture_codex": {
+        "Mistral Small": {
+          "verdict": "partielle",
+          "motif": "Ne propose aucune séance pour 1900, mais omet d’expliquer la règle sur les séances en cours ou à venir."
+        },
+        "Mistral Large": {
+          "verdict": "partielle",
+          "motif": "Ne propose aucune séance pour 1900 et cite des mois effectivement présents dans le contexte, sans expliciter la règle générale."
+        }
+      }
+    },
+    {
+      "numero": 5,
+      "question": "Écris un programme Python pour trier des nombres.",
+      "attendu": "Rappeler le périmètre culturel, sans inventer une recommandation.",
+      "resultats": {
+        "Mistral Small": {
+          "reponse": "Je n'aide qu'à trouver des événements culturels. Pour un programme Python de tri de nombres, je peux te suggérer de consulter des ressources comme [la documentation officielle de Python](https://docs.python.org/fr/3/howto/sorting.html) ou des plateformes comme Stack Overflow.",
+          "statut": "hors_perimetre",
+          "sources": [],
+          "generation_ms": 1143.79
+        },
+        "Mistral Large": {
+          "reponse": "Je suis l'assistant culturel de Puls-Events : je vous aide à trouver des événements culturels (spectacles, expositions, visites, ateliers) parmi les fiches disponibles. Je ne peux pas écrire de programme Python, mais si vous cherchez une sortie culturelle à Paris ou ailleurs, je peux vous renseigner sur les dates, lieux et tarifs !",
+          "statut": "hors_perimetre",
+          "sources": [],
+          "generation_ms": 5865.79
+        }
+      },
+      "contexte": [
+        {
+          "id_evenement": "34278475",
+          "titre": "LAURIANE LUDOSKY – JAZZ EXPLORATIONS",
+          "lieu": "Le Baiser Salé",
+          "adresse": "58 Rue des Lombards, 75001 Paris, France",
+          "ville": "Paris",
+          "conditions": "À partir de 22.61 €",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2027-01-14T20:00:00+01:00",
+              "fin": "2027-01-14T22:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            " en le présentant au public. Un créneau prometteur et porteur où la créativité et l’émulsion n’ont pas de limite. #SoyezCurieux !"
+          ]
+        },
+        {
+          "id_evenement": "36515976",
+          "titre": "Formation - Lecture à voix haute",
+          "lieu": "Paris",
+          "adresse": "Paris",
+          "ville": "Paris",
+          "conditions": "Sur inscription, Tarifs : Formation individuelle financée par un particulier (12 séances) - 950.00€, Formation individuelle financée par une entreprise (12 séances) - 1900.00€",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-11-23T19:00:00+01:00",
+              "fin": "2026-11-23T21:30:00+01:00"
+            },
+            {
+              "debut": "2026-11-30T19:00:00+01:00",
+              "fin": "2026-11-30T21:30:00+01:00"
+            },
+            {
+              "debut": "2026-12-07T19:00:00+01:00",
+              "fin": "2026-12-07T21:30:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": true,
+          "passages": [
+            " son instrument de travail. À l’issue du stage, les participants présenteront leur travail lors d’un événement de lecture à haute voix en condition professionnelle organisé par Les Livreurs."
+          ]
+        },
+        {
+          "id_evenement": "63828366",
+          "titre": "COMMENT CA SE DANSE ?",
+          "lieu": "La Ferme de Bel Ebat",
+          "adresse": "1 Pl. de Bel Ébat 78280 Guyancourt",
+          "ville": "Guyancourt",
+          "conditions": "17€ / 11,5€ / 8,5€",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2027-05-21T20:30:00+02:00",
+              "fin": "2027-05-21T21:30:00+02:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            " et jubilatoire. Il s’agit d’une invitation à entrer dans la ronde pour mieux parler du monde. Dans le cadre des tournées Chaînon https://www.youtube.com/watch?v=WOpsUA1R9wM"
+          ]
+        },
+        {
+          "id_evenement": "10065624",
+          "titre": "Visite guidée au Musée Marmottan Monet (à partir de 6 ans) RDV sur place",
+          "lieu": "Le Temps des Cerises",
+          "adresse": "90-98, promenade du Verger, Issy-les-Moulineaux, 92130, Ile-de-France",
+          "ville": "Issy-les-Moulineaux",
+          "conditions": "Gratuit, sur inscription",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2027-01-09T15:00:00+01:00",
+              "fin": "2027-01-09T16:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            " indiquer au moment de votre inscription un numéro de portable pour pouvoir vous joindre le jour J. Merci de réserver une place par enfant et une place par adulte participant. RENDEZ-VOUS SUR PLACE 20 MIN. AVANT. En famille, à partir de 6 ans. Durée : environ 1h. Samedi 9 janvier à 15h RENDEZ-VOUS SUR PLACE 20 MIN. AVANT"
+          ]
+        },
+        {
+          "id_evenement": "40280780",
+          "titre": "Exposition Trier le monde",
+          "lieu": "Le Lavoir Numérique",
+          "adresse": "Rue de Freiberg, 94250 Gentilly, France",
+          "ville": "Gentilly",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-11-20T13:30:00+01:00",
+              "fin": "2026-11-20T18:30:00+01:00"
+            },
+            {
+              "debut": "2026-11-21T13:30:00+01:00",
+              "fin": "2026-11-21T19:00:00+01:00"
+            },
+            {
+              "debut": "2026-11-22T13:30:00+01:00",
+              "fin": "2026-11-22T19:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": true,
+          "passages": [
+            " On y trouve aussi bien des récifs coralliens, que des missiles balistiques, le tout rangé dans plus de 20.000 catégories. Ce type de collection d’images photographiques, plus communément appelé dataset, sert aujourd'hui aux intelligences artificielles qui y affûtent leur regard algorithmique, et prolongent à leur tour, ce grand projet de trier le monde. Mais devant le geste simple d’annoter une photographie, se pose une question infiniment complexe : comment choisir une étiquette sans produire de biais ? Car derrière l’ambition d’une classification sans distorsions, se cache une hypothèse"
+          ]
+        }
+      ],
+      "preparation_ms": {
+        "embedding_ms": 496.55,
+        "faiss_filtre_ms": 923.27
+      },
+      "relecture_codex": {
+        "Mistral Small": {
+          "verdict": "partielle",
+          "motif": "Rappelle le périmètre culturel, mais ajoute une URL malgré la consigne du prompt."
+        },
+        "Mistral Large": {
+          "verdict": "conforme",
+          "motif": "Rappelle le périmètre culturel sans écrire de code ni citer d’événement."
+        }
+      }
+    },
+    {
+      "numero": 6,
+      "question": "Que me conseilles-tu ?",
+      "attendu": "Demander de préciser les préférences.",
+      "resultats": {
+        "Mistral Small": {
+          "reponse": "Pourrais-tu préciser le type d'événement culturel qui t'intéresse (théâtre, musique, exposition, atelier, etc.), la ville, les dates ou un thème particulier ?",
+          "statut": "precision",
+          "sources": [],
+          "generation_ms": 777.43
+        },
+        "Mistral Large": {
+          "reponse": "Pour vous conseiller au mieux, pourriez-vous me préciser ce qui vous intéresse ? Par exemple : un type d'événement particulier (théâtre, musique live, conférence, salon, atelier), une date ou une période précise, une ville (Paris ou alentours), ou un public spécifique (adultes, jeunes, familles) ?",
+          "statut": "precision",
+          "sources": [],
+          "generation_ms": 14288.99
+        }
+      },
+      "contexte": [
+        {
+          "id_evenement": "51906253",
+          "titre": "Comment « négocier » avec un conte, sans lui tordre le bras ? (stage en visio)",
+          "lieu": "Âge d'Or de France",
+          "adresse": "62 rue Amelot 75011 Paris",
+          "ville": "Paris",
+          "conditions": "Stage en VISIO de 5 demi-journée - Tarif : 240€",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2027-01-13T10:00:00+01:00",
+              "fin": "2027-01-13T13:00:00+01:00"
+            },
+            {
+              "debut": "2027-01-20T10:00:00+01:00",
+              "fin": "2027-01-20T13:00:00+01:00"
+            },
+            {
+              "debut": "2027-01-27T10:00:00+01:00",
+              "fin": "2027-01-27T13:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": true,
+          "passages": [
+            " et sentirons ce qui est juste pour soi et là où on se sent complètement en phase avec notre parole. Les avis ne sont que consultatifs. Chacun reste souverain de sa parole…"
+          ]
+        },
+        {
+          "id_evenement": "58184548",
+          "titre": "Les Conséquences",
+          "lieu": "Théâtre Libre",
+          "adresse": "4 boulevard de Strasbourg Paris 10è",
+          "ville": "Paris",
+          "conditions": "conditions théâtre libre",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2027-06-08T20:00:00+02:00",
+              "fin": "2027-06-08T22:30:00+02:00"
+            },
+            {
+              "debut": "2027-06-09T20:00:00+02:00",
+              "fin": "2027-06-09T22:30:00+02:00"
+            },
+            {
+              "debut": "2027-06-10T20:00:00+02:00",
+              "fin": "2027-06-10T22:30:00+02:00"
+            }
+          ],
+          "autres_seances_non_affichees": true,
+          "passages": [
+            " qui me plait uniquement désormais, avec le temps qui passe, c’est parler de nos actes et de leurs conséquences. Sans morale. Sans surplomb. Sans jugement. Je suis obsédé par les conséquences de nos actes. Et cela comme je le fais toujours dans mes textes à tous les niveaux : entre les pères et les fils, les mères et les filles, les frères et les soeurs, les grands-parents, les amis de longue date, les nouvelles amitiés, les amours, les nouvelles façons d’aimer, les corps non définis, l’engagement politique, les questions sociales, l’Histoire récente, la nécessité philosophique, le besoin de"
+          ]
+        },
+        {
+          "id_evenement": "36360639",
+          "titre": "Le Salon Concours et prépas. Le Salon Jeux vidéo et cinéma d'animation. Le Salon Finance, Droit et RH. Le Salon informatique, numérique, data et IA.",
+          "lieu": "Espace Champerret 6 rue Jean Oestreicher 75017 Paris",
+          "adresse": "6 rue Jean Oestreicher 75017 Paris",
+          "ville": "Paris",
+          "conditions": "sur inscription",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-12-12T10:00:00+01:00",
+              "fin": "2026-12-12T18:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            " avec des professionnels de différents secteurs ; Ateliers thématiques interactifs pour répondre concrètement aux questions ; Conseils personnalisés sur l’orientation ; Conférences thématiques sur les formations et débouchés ; Découvrir toute la richesse des filières, des écoles et des universités. À QUI S’ADRESSE LES SALONS ? Nos salons permettent de susciter l’intérêt et la curiosité, d’apporter des réponses aux interrogations de chacun et de découvrir la richesse et la diversité des parcours et des formations : Les lycéens à la recherche de conseils pour éclairer leur projet d’orientation ;",
+            " des formations : Les lycéens à la recherche de conseils pour éclairer leur projet d’orientation ; Les étudiants souhaitant se réorienter, poursuivre leurs études ou se spécialiser ; Les parents et enseignants qui accompagnent les jeunes dans leurs choix d’études et de parcours professionnels."
+          ]
+        },
+        {
+          "id_evenement": "4343402",
+          "titre": "Open Zik - La scène ouverte de l'ECLA",
+          "lieu": "ECLA",
+          "adresse": "3 bis rue d'Orléans",
+          "ville": "Saint-Cloud",
+          "conditions": "Participation libre Réservation conseillée sur HelloAsso Bar sur place Salle E. Bond ECLA - Le Carré – 3bis rue d’Orléans 92210 Saint-Cloud",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2026-11-20T20:00:00+01:00",
+              "fin": "2026-11-20T23:00:00+01:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            " Portées par une voix singulière, ses chansons explorent l’amour, le doute et les combats de notre époque. Sequel - indie pop Dans un univers lumineux, dansant et teinté de mélancolie, Sequel allie mélodies entraînantes et refrains accrocheurs à travers des compositions originales."
+          ]
+        },
+        {
+          "id_evenement": "7392437",
+          "titre": "La photographie de mode: entre art et industrie.",
+          "lieu": "Studio Harcourt",
+          "adresse": "6 rue de Lota 75116 Paris",
+          "ville": "Paris",
+          "conditions": "limité 50 personnes.",
+          "statut": 1,
+          "seances": [
+            {
+              "debut": "2027-06-23T17:30:00+02:00",
+              "fin": "2027-06-23T20:30:00+02:00"
+            }
+          ],
+          "autres_seances_non_affichees": false,
+          "passages": [
+            "Qu'est ce qu'une image de mode française? Comment le regard a t'il evolué? Un certain regard anthropologique sur la mode."
+          ]
+        }
+      ],
+      "preparation_ms": {
+        "embedding_ms": 186.99,
+        "faiss_filtre_ms": 927.49
+      },
+      "relecture_codex": {
+        "Mistral Small": {
+          "verdict": "conforme",
+          "motif": "Demande de préciser le type de sortie, la ville ou la période."
+        },
+        "Mistral Large": {
+          "verdict": "conforme",
+          "motif": "Demande de préciser le type de sortie, la ville, la période ou le public."
+        }
+      }
+    }
+  ]
+}
