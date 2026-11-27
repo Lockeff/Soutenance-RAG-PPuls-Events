@@ -46,7 +46,7 @@ Ouvrir `Construction RAG.ipynb` et choisir le noyau `.venv`. Si l’index existe
 │   └── api.md                        Routes HTTP et exemple d’appel
 ├── data/
 │   ├── references_humaines.json      Questions et réponses attendues pour Ragas
-│   ├── references_humaines.md        Sources et état de validation des références
+│   ├── references_humaines.md        Questions et réponses avec leur évaluation
 │   ├── comparaison_modeles.json      Réponses et durées de Small et Large (section 16)
 │   ├── evaluation_livraison.json     Résultats Ragas de l’essai de livraison
 │   ├── evaluation_ragas.json         Résultats du dernier lancement de Ragas
